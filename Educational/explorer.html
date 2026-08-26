@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Educational Explorer Character</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <div id="stage" aria-label="Full-body educational explorer character"></div>
+    <section class="controls">
+      <button data-expression="neutral">Neutral</button>
+      <button data-expression="happy" disabled title="Expression artwork will be derived from this new master in the facial-rig step.">Happy</button>
+      <button data-expression="curious" disabled title="Expression artwork will be derived from this new master in the facial-rig step.">Curious</button>
+      <button data-expression="surprised" disabled title="Expression artwork will be derived from this new master in the facial-rig step.">Surprised</button>
+      <button id="speak" disabled title="Lip-sync will be enabled after the mouth-phoneme layer is built from this master.">Test speech</button>
+      <button id="gesture">Test gesture</button>
+      <button id="walk">Test walk</button>
+      <button id="right-leg-up">Right leg up</button>
+      <button id="blink">Blink</button>
+      <button data-view="front">Front</button>
+      <button data-view="threeQuarter" disabled title="A genuine 3/4 rig is required; front artwork will not be distorted.">3/4 view</button>
+      <button data-view="side" disabled title="A genuine side rig is required; front artwork will not be distorted.">Side view</button>
+    </section>
+  </main>
+  <script>if(location.protocol==="file:")location.replace("http://127.0.0.1:8000/Educational/explorer.html");</script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.js"></script>
+  <script src="explorer-rig-v5.js?v=15"></script>
+</body>
+</html>

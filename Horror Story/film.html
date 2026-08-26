@@ -23,7 +23,12 @@
       <button id="full" type="button" aria-label="Fullscreen">⛶</button>
     </div>
   </main>
+  <script>
+    if (location.protocol === "file:") {
+      location.replace("http://127.0.0.1:8000/Horror%20Story/film.html");
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.js"></script>
-  <script src="film.js"></script>
+  <script src="cinematic-film.js?v=10"></script>
 </body>
 </html>

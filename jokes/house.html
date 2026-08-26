@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>House Interior — Canvas 2D</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #201817; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    .stage { position: relative; width: min(100vw, 1100px, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; background: #f7b33d; box-shadow: 0 16px 60px #0007; }
+    canvas { display: block; }
+    #house { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .actor { position: absolute; z-index: 2; height: auto; pointer-events: none; }
+    #character { width: 36%; left: 13%; bottom: -1.5%; }
+    #woman { width: 29%; right: 12%; bottom: -.5%; }
+    .controls { position: fixed; z-index: 5; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 7px 9px; white-space: nowrap; border-radius: 14px; background: rgba(255,255,255,.92); box-shadow: 0 4px 18px #0004; font: 600 12px system-ui; }
+    .controls span { color: #4b3023; margin-left: 5px; }
+    button { border: 0; border-radius: 8px; padding: 7px 9px; cursor: pointer; color: white; background: #432615; font: inherit; }
+    button:hover { background: #df684d; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .subtitle-box { position: absolute; z-index: 4; left: 50%; top: 14px; transform: translateX(-50%); width: min(88%, 760px); padding: 10px 18px 12px; border: 3px solid #54251d; border-radius: 14px; background: rgba(255,251,235,.94); color: #3a211b; text-align: center; box-shadow: 0 6px 16px #0003; font: 600 clamp(13px,2vw,22px)/1.4 system-ui, sans-serif; }
+    #speaker { display: inline-block; margin-right: 8px; color: #bd3428; font-weight: 900; }
+    #speaker[data-who="wife"] { color: #b14c70; }
+    #play-joke { background: #c92f25; }
+    @media (max-width: 680px) { .controls { bottom: 4px; gap: 3px; padding: 4px; font-size: 9px; } button { padding: 5px; } }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Two characters standing in a bright living room">
+    <canvas id="house" width="960" height="540"></canvas>
+    <canvas class="actor" id="character" width="560" height="620" aria-label="Male character"></canvas>
+    <canvas class="actor" id="woman" width="420" height="550" aria-label="Female character"></canvas>
+    <div class="subtitle-box" aria-live="polite"><span id="speaker">जोक</span><span id="subtitle">नीचे Play Joke दबाएँ</span></div>
+  </main>
+  <div class="controls">
+    <button id="play-joke">Play Joke</button>
+    <span>Man</span><button data-man="neutral">Neutral</button><button data-man="speaking">Speak</button><button data-man="phone">Phone</button><button data-man="happy">Happy</button><button data-man="laughing">Laugh</button><button data-man="shocked">Shock</button><button data-man="angry">Angry</button>
+    <span>Woman</span><button data-woman="neutral">Neutral</button><button data-woman="speaking">Speak</button><button data-woman="happy">Happy</button><button data-woman="laughing">Laugh</button><button data-woman="shocked">Shock</button><button data-woman="angry">Angry</button>
+  </div>
+  <script src="house.js"></script>
+  <script src="voices.js"></script>
+  <script src="character.js"></script>
+  <script src="woman.js"></script>
+  <script src="conversation.js"></script>
+  <script>
+    document.querySelectorAll('[data-man]').forEach(button => button.addEventListener('click', () => {
+      const gesture = button.dataset.man;
+      if (gesture === 'speaking') characterVoices.speakMan(undefined, () => jokesMan.setGesture('speaking'), () => jokesMan.setGesture('neutral'));
+      else { characterVoices.stop(); jokesMan.setGesture(gesture); }
+    }));
+    document.querySelectorAll('[data-woman]').forEach(button => button.addEventListener('click', () => {
+      const gesture = button.dataset.woman;
+      if (gesture === 'speaking') characterVoices.speakWoman(undefined, () => jokesWoman.setGesture('speaking'), () => jokesWoman.setGesture('neutral'));
+      else { characterVoices.stop(); jokesWoman.setGesture(gesture); }
+    }));
+  </script>
+</body>
+</html>

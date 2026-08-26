@@ -4,9 +4,10 @@ html,body { width:100%;height:100%;margin:0;overflow:hidden;background:#020304; 
 body { display:grid;place-items:center; }
 #film { position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#030507;box-shadow:0 0 100px #000; }
 #stage,#stage canvas { width:100%;height:100%;display:block; }
+#stage canvas { filter:saturate(.82) contrast(1.08); }
 #letterbox { position:absolute;inset:0;pointer-events:none;border-top:clamp(18px,3.7vh,40px) solid #000;border-bottom:clamp(18px,3.7vh,40px) solid #000;box-shadow:inset 0 0 160px rgba(0,0,0,.8); }
-#caption { position:absolute;left:14%;right:14%;bottom:10%;min-height:2em;text-align:center;font-size:clamp(17px,2.05vw,38px);font-weight:600;line-height:1.35;color:#f0eee8;text-shadow:0 2px 4px #000,0 0 16px #000;pointer-events:none;transition:opacity .15s; }
-#caption:empty { opacity:0; }
+#caption { position:absolute;left:19%;right:19%;bottom:9%;min-height:0;padding:.32em .75em;text-align:center;font-size:clamp(15px,1.65vw,30px);font-weight:500;line-height:1.35;color:#e7e8e8;background:rgba(0,0,0,.48);border-radius:4px;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity .35s; }
+#caption:empty { opacity:0;padding:0; }
 #start { position:absolute;inset:0;border:0;background:radial-gradient(circle at 50% 45%,rgba(19,30,39,.72),rgba(1,2,3,.97));color:#ddd;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;letter-spacing:.04em;z-index:4; }
 #start span { font-size:clamp(28px,4.5vw,82px);font-weight:800;color:#dad8d0;text-shadow:0 4px 30px #000; }
 #start span::first-letter { color:#9a2020; }

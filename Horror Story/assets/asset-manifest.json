@@ -1,0 +1,33 @@
+{
+  "characters": {
+    "raju_head": "characters/raju_head.png",
+    "raju_torso": "characters/raju_torso.png",
+    "raju_left_arm": "characters/raju_left_arm.png",
+    "raju_right_arm": "characters/raju_right_arm.png",
+    "raju_left_leg": "characters/raju_left_leg.png",
+    "raju_right_leg": "characters/raju_right_leg.png",
+    "raju_idle": "characters/raju_idle.png",
+    "raju_scared": "characters/raju_scared.png",
+    "raju_shocked": "characters/raju_shocked.png",
+    "raju_phone": "characters/raju_phone.png"
+  },
+  "backgrounds": {
+    "exterior_house": "backgrounds/exterior_house.png",
+    "bedroom_night": "backgrounds/bedroom_night.png",
+    "hallway": "backgrounds/hallway.png"
+  },
+  "effects": {
+    "rain": "effects/rain.png",
+    "fog": "procedural PixiJS effect",
+    "shadow": "procedural PixiJS effect"
+  },
+  "props": {
+    "door": "embedded in bedroom_night.png and hallway.png",
+    "phone": "props/phone.png",
+    "clock": "embedded in bedroom_night.png",
+    "lamp": "embedded in bedroom_night.png"
+  },
+  "audio": {
+    "soundscape": "procedural Web Audio"
+  }
+}

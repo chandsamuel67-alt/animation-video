@@ -17,16 +17,19 @@ async function init(){
 }
 
 const world=new Container(), exterior=new Container(), room=new Container(), hall=new Container(), porch=new Container(), overlays=new Container();
-let raju,ghost,roomDoor,clockGlow,windowTrees,porchDoor,knockMark,titleCard,endCard,flash,shade;
+let raju,ghost,roomDoor,clockGlow,windowTrees,porchDoor,knockMark,titleCard,endCard,flash,shade,rain,fog;
 
 function build(){
  app.stage.addChild(world,overlays); buildExterior();buildRoom();buildHall();buildPorch();
- raju=makeRaju(); ghost=makeGhost(); world.addChild(raju,ghost);
+ raju=new RajuCharacter(); ghost=makeGhost(); world.addChild(raju,ghost);
  titleCard=makeCard("रात 2:13 की\nआखिरी दस्तक","एक हिंदी हॉरर कहानी");
  endCard=makeCard("क्या वह दस्तक\nअब भी सुनाई दे रही है?","समाप्त");
- flash=G().rect(0,0,W,H).fill(0xd9e9ed); shade=G().rect(0,0,W,H).fill(0x000000);
- overlays.addChild(titleCard,endCard,flash,shade);
+ rain=makeRain(); fog=makeFog(); flash=G().rect(0,0,W,H).fill(0xd9e9ed); shade=G().rect(0,0,W,H).fill(0x000000);
+ overlays.addChild(rain,fog,titleCard,endCard,flash,shade);
 }
+
+function makeRain(){const c=new Container();for(let i=0;i<190;i++){const d=G().moveTo(0,0).lineTo(-7,18+(i%7)*5).stroke({color:0xb8d1dc,width:i%4===0?2:1,alpha:.16+(i%5)*.035});d.position.set((i*149)%W,(i*83)%H);d._speed=390+(i%11)*31;c.addChild(d)}return c}
+function makeFog(){const c=new Container();for(let i=0;i<7;i++){const m=G().ellipse(0,0,280+(i%3)*120,55+(i%2)*30).fill({color:0x9babb2,alpha:.025});m.position.set((i*337)%W,760+(i%3)*92);m.filters=[new BlurFilter({strength:24})];c.addChild(m)}return c}
 
 function buildExterior(){
  exterior.addChild(G().rect(0,0,W,H).fill(0x07101a));
@@ -101,13 +104,17 @@ function renderAt(t){
  raju.visible=t>=25&&t<145;ghost.visible=t>=127&&t<145;
  titleCard.visible=t<9;titleCard.alpha=fade(t,0,1,7,9);endCard.visible=t>=151;endCard.alpha=smooth(151,154,t);
  flash.alpha=0;shade.alpha=0;
+ rain.visible=(t>=8&&t<25)||(t>=108&&t<145);fog.visible=rain.visible;
+ rain.children.forEach((drop,i)=>{drop.y=(i*83+t*drop._speed)%H;drop.x=((i*149)%W)-(t*22)%90});
+ fog.children.forEach((mist,i)=>{mist.x=((i*337+t*(10+i*2))%(W+700))-350});
  if(exterior.visible){let z=1+smooth(8,25,t)*.08;exterior.scale.set(z);exterior.pivot.set(960,540);exterior.position.set(960,540);windowTrees.rotation=Math.sin(t*1.1)*.008;}
  if(room.visible){room.position.x=-smooth(25,40,t)*65;clockGlow.alpha=.8+Math.sin(t*3)*.15;roomDoor.x=Math.sin(t*2.2)*.5;}
- if(t>=25&&t<60){raju.position.set(1080,700);raju.scale.set(.72);raju.rotation=Math.sin(t*1.8)*.003;if(t<35)raju.rotation=-1.15+smooth(25,34,t)*1.15;}
- if(t>=60&&t<108){raju.position.set(650+smooth(60,103,t)*560,765);raju.scale.set(.72+smooth(60,103,t)*.08);raju.rotation=Math.sin(t*5)*.012;hall.position.x=Math.sin(t*.7)*8;}
- if(t>=108&&t<145){raju.position.set(580,790);raju.scale.set(.82);porch.scale.set(1+smooth(108,140,t)*.12);porch.pivot.set(960,540);porch.position.set(960,540);knockMark.alpha=(t>116&&t<126)?Math.max(0,Math.sin((t-116)*7))*.8:0;}
+ if(t>=25&&t<60){raju.position.set(1080,700);raju.scale.set(.72);if(t<35){raju.lookDown();raju.rotation=-1.15+smooth(25,34,t)*1.15}else if(t>41){raju.scared();raju.rotation=0}else{raju.idle();raju.rotation=0}}
+ if(t>=60&&t<108){raju.position.set(650+smooth(60,103,t)*560,765);raju.scale.set(.72+smooth(60,103,t)*.08);if(t<99)raju.walk();else raju.lookAtDoor();raju.rotation=Math.sin(t*5)*.006;hall.position.x=Math.sin(t*.7)*8;}
+ if(t>=108&&t<145){raju.position.set(580,790);raju.scale.set(.82);if(t<121)raju.freeze();else if(t<136)raju.lookBehind();else raju.shocked();porch.scale.set(1+smooth(108,140,t)*.12);porch.pivot.set(960,540);porch.position.set(960,540);knockMark.alpha=(t>116&&t<126)?Math.max(0,Math.sin((t-116)*7))*.8:0;}
  if(ghost.visible){ghost.position.set(1050,590);ghost.scale.set(.25+smooth(127,140,t)*1.15);ghost.alpha=smooth(127,132,t)*(.72+Math.sin(t*7)*.08);flash.alpha=(t>139&&t<140)?1-smooth(139,140,t):0;}
- if(t>=145){room.position.x=0;raju.position.set(1080,700);raju.scale.set(.72);raju.visible=t<150;raju.alpha=1-smooth(148,150,t);shade.alpha=smooth(149,155,t)*.72;}
+ if(t>=145){room.position.x=0;raju.position.set(1080,700);raju.scale.set(.72);raju.freeze();raju.visible=t<150;raju.alpha=1-smooth(148,150,t);shade.alpha=smooth(149,155,t)*.72;}
+ raju.update(t);
  caption.textContent=(CAPTIONS.find(c=>t>=c[0]&&t<c[1])||[])[2]||"";
  timeEl.textContent=`${fmt(current)} / 2:35`;playBtn.textContent=playing?"❚❚":"▶";
 }

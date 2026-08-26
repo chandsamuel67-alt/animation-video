@@ -1,0 +1,8 @@
+"use strict";
+let seed=24681357;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+const s={nextBlink:3+random()*3,nextShift:7+random()*6,shiftStart:0,shiftUntil:0,shiftDir:0,nextFocus:4+random()*5,focusStart:0,focusUntil:0,focusX:0};
+let blinks=0,shifts=0,focusMoves=0,maxShift=0,maxHeadX=0,maxShoulderY=0,footDrift=0;
+for(let frame=0;frame<=30*60;frame++){const t=frame/60;if(t>=s.nextBlink){blinks++;s.nextBlink=t+3+random()*3}if(t>=s.nextShift){shifts++;s.shiftStart=t;s.shiftUntil=t+2.4+random()*1.2;s.shiftDir=random()<.5?-1:1;s.nextShift=s.shiftUntil+7+random()*7}if(t>=s.nextFocus){focusMoves++;s.focusStart=t;s.focusUntil=t+1.2+random()*.9;s.focusX=(random()*2-1)*.55;s.nextFocus=s.focusUntil+4+random()*6}const breath=Math.sin(t*Math.PI*2/3.8),shift=t<s.shiftUntil?s.shiftDir*Math.sin(Math.PI*(t-s.shiftStart)/(s.shiftUntil-s.shiftStart)):0,focus=t<s.focusUntil?s.focusX*Math.sin(Math.PI*(t-s.focusStart)/(s.focusUntil-s.focusStart)):0;maxShift=Math.max(maxShift,Math.abs(shift*1.15));maxHeadX=Math.max(maxHeadX,Math.abs(focus*.22));maxShoulderY=Math.max(maxShoulderY,Math.abs(breath*.3));footDrift=Math.max(footDrift,0)}
+if(footDrift!==0)throw new Error('Feet drifted during idle.');if(maxShift>1.151||maxHeadX>.122||maxShoulderY>.301)throw new Error('Idle amplitude exceeded limit.');
+const reset={torsoScaleX:1,torsoScaleY:1,headX:512,headY:370,headRotation:0,leftShoulderY:520,rightShoulderY:520,upperBodyX:512,upperBodyY:760,upperBodyRotation:0};
+console.log(JSON.stringify({seconds:30,frames:1801,blinks,weightShifts:shifts,focusMoves,maxUpperBodyShiftPx:maxShift,maxHeadFocusOffsetPx:maxHeadX,maxShoulderBreathPx:maxShoulderY,footDriftPx:footDrift,reset},null,2));

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Woman Character — Canvas 2D</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { display: grid; place-items: center; overflow: hidden; background: #fff; }
+    canvas { width: min(100vw, 420px); height: auto; max-height: 100vh; display: block; }
+    .controls { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; padding: 7px; border-radius: 14px; background: rgba(255,255,255,.9); box-shadow: 0 4px 18px #0002; }
+    button { border: 0; border-radius: 9px; padding: 8px 12px; cursor: pointer; background: #432615; color: white; font: 600 13px system-ui; }
+    button.active { background: #df8157; }
+  </style>
+</head>
+<body>
+  <canvas id="woman" width="420" height="550" aria-label="Woman in a cream sari"></canvas>
+  <div class="controls" aria-label="Facial gestures">
+    <button data-gesture="neutral" class="active">Neutral</button><button data-gesture="speaking">Speak</button><button data-gesture="happy">Happy</button><button data-gesture="laughing">Laugh</button><button data-gesture="shocked">Shock</button><button data-gesture="angry">Angry</button>
+  </div>
+  <script src="voices.js"></script>
+  <script src="woman.js"></script>
+</body>
+</html>
